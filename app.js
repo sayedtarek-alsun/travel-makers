@@ -95,7 +95,8 @@ function tripBooking(t) {
 function tripCard(t) {
   var isPh = !!t.placeholder;
   var src = tripImg(t);
-  var media = src
+  var hasImg = /^(data:|https?:)/.test(src || '');
+  var media = hasImg
     ? '<img src="' + src + '" alt="' + esc(t.title) + '" loading="lazy">'
     : '<div class="ph">' + ICO.img + '<span>' + (isPh ? 'صور الرحلة تتحط هنا' : 'صورة الرحلة') + '</span></div>';
 
@@ -200,7 +201,8 @@ function renderTripPage(trips) {
   if (t.destination) facts += '<span class="fact">' + ICO.pin + esc(t.destination) + '</span>';
 
   var src = tripImg(t);
-  var media = src
+  var hasImg = /^(data:|https?:)/.test(src || '');
+  var media = hasImg
     ? '<img src="' + src + '" alt="' + esc(t.title) + '" style="width:100%;height:100%;object-fit:cover">'
     : '<div class="ph" style="height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:rgba(255,255,255,.85);font-size:13.5px">' +
       ICO.img + '<span>صور الرحلة تتحط هنا</span></div>';
