@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرحلات | ترافيل ميكرز</title>
+<meta name="description" content="كل رحلات ترافيل ميكرز القادمة: البرنامج، التواريخ، والسعر قبل الحجز.">
+<meta name="theme-color" content="#0a1e2b">
+<link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="ترافيل ميكرز — الصفحة الرئيسية">
+      <img class="brand-mark" src="logo-mark.svg" alt="" width="42" height="42">
+      <span class="brand-text">
+        <span class="brand-name">ترافيل ميكرز</span>
+        <span class="brand-sub">رحلات جوّه مصر وخارجها</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="trips.html" class="active">الرحلات</a>
+      <a href="about.html">عن الشركة</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-gold js-wa" href="https://wa.me/201103418058" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-.9 1.9-.6 2.9.6 1.9 2.2 3.6 4.3 4.4 1.3.5 2.4.5 3.2-.1.4-.3.7-.8.7-1.2 0-.2 0-.4-.1-.5Z"/></svg>
+        احجز على واتساب
+      </a>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>الرحلات</span></div>
+    <h1>الرحلات القادمة</h1>
+    <p>كل رحلة ليها صفحة فيها البرنامج اليومي والتواريخ والسعر، عشان تعرف انت رايح فين وبتدفع في إيه قبل الحجز.</p>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="wrap">
+    <div class="filters" id="trip-filters"></div>
+    <div class="trips-grid" id="trips-list" aria-live="polite"></div>
+    <div style="margin-top:44px" class="empty">
+      <h3>عايز رحلة مش موجودة في القايمة؟</h3>
+      <p>قولنا المكان والتاريخ وعدد الأفراد، وإحنا نجهزلك عرض على المقاس.</p>
+      <p style="margin-top:18px"><a class="btn btn-wa js-wa" href="https://wa.me/201103418058" data-wa-text="أنا جاي من الموقع — عايز أطلب رحلة على المقاس. المكان والتاريخ: ">اطلب رحلة على المقاس</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img class="brand-mark" src="logo-mark.svg" alt="" width="42" height="42">
+          <span class="brand-text">
+            <span class="brand-name">ترافيل ميكرز</span>
+            <span class="brand-sub">رحلات جوّه مصر وخارجها</span>
+          </span>
+        </a>
+        <p>بننظّم رحلات جماعية ببرنامج واضح وسعر معلن، وبنمشي مع الفريق من أول التحرك لآخر يوم.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="trips.html">الرحلات</a></li>
+          <li><a href="about.html">عن الشركة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>تواصل</h4>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg>
+            <a class="js-wa" href="https://wa.me/201103418058" target="_blank" rel="noopener" dir="ltr">0110 341 8058</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg>
+            <span>الإيميل: <span class="muted-placeholder">بيتكتب هنا</span></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>العنوان: <span class="muted-placeholder">بيتكتب هنا</span></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> ترافيل ميكرز — كل الحقوق محفوظة.</span>
+      <span class="ph">سجل تجاري / رقم ترخيص: بيتكتب هنا</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
