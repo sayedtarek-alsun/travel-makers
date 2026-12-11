@@ -2,7 +2,7 @@
    ترافيل ميكرز — سكربت الموقع
    =========================================================== */
 
-var WA_NUMBER = '201103418058';          // رقم الشركة (الافتراضي)
+var WA_NUMBER = '201017112953';          // رقم الحجز (الافتراضي)
 var WA_DEFAULT = 'أنا جاي من الموقع';
 
 function waLink(number, text) {
@@ -14,6 +14,25 @@ function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/* ---------- تواريخ الرحلات ---------- */
+function todayISO() {
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+  } catch (e) {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+}
+
+function isPastTrip(t) {
+  return !!(t && t.dateISO && String(t.dateISO) < todayISO());
+}
+
+function imgSrc(src) {
+  var v = String(src || '');
+  return /^(data:|https?:)/.test(v) || /\.(jpe?g|png|webp|gif|svg)(\?|#|$)/i.test(v);
 }
 
 var ICO = {
@@ -72,6 +91,13 @@ function loadTrips() {
   return fetch('trips.json', { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (data) { return (data && data.trips) || []; })
+    .then(function (list) {
+      return list.sort(function (a, b) {
+        var pa = isPastTrip(a), pb = isPastTrip(b);
+        if (pa !== pb) return pa ? 1 : -1;
+        return String(a.dateISO || '').localeCompare(String(b.dateISO || ''));
+      });
+    })
     .catch(function () { return []; });
 }
 
@@ -84,7 +110,7 @@ function tripImg(t) {
 function tripBooking(t) {
   var b = t.booking || {};
   return {
-    phone: b.phone || '01103418058',
+    phone: b.phone || '01017112953',
     whatsapp: b.whatsapp || WA_NUMBER,
     scarcity: b.scarcity || '',
     payment: b.payment || null
@@ -94,15 +120,18 @@ function tripBooking(t) {
 /* ---------- كارت رحلة ---------- */
 function tripCard(t) {
   var isPh = !!t.placeholder;
+  var isPast = isPastTrip(t);
   var src = tripImg(t);
-  var hasImg = /^(data:|https?:)/.test(src || '');
+  var hasImg = imgSrc(src);
   var media = hasImg
     ? '<img src="' + src + '" alt="' + esc(t.title) + '" loading="lazy">'
     : '<div class="ph">' + ICO.img + '<span>' + (isPh ? 'صور الرحلة تتحط هنا' : 'صورة الرحلة') + '</span></div>';
 
-  var badge = isPh
-    ? '<span class="badge badge-soft">قريبًا</span>'
-    : '<span class="badge">' + esc(t.category || 'رحلة') + '</span>';
+  var badge = isPast
+    ? '<span class="badge badge-soft">انتهت</span>'
+    : (isPh
+      ? '<span class="badge badge-soft">قريبًا</span>'
+      : '<span class="badge">' + esc(t.category || 'رحلة') + '</span>');
 
   var meta = '';
   if (t.date) meta += '<span>' + ICO.cal + esc(t.date) + '</span>';
@@ -118,13 +147,13 @@ function tripCard(t) {
     : '<div class="amount">' + esc(t.price) + ' <small>جنيه للفرد</small></div>';
 
   return '' +
-    '<article class="trip-card' + (isPh ? ' is-placeholder' : '') + '">' +
+    '<article class="trip-card' + (isPh ? ' is-placeholder' : '') + (isPast ? ' is-ended' : '') + '">' +
       '<div class="trip-media">' + badge + media + '</div>' +
       '<div class="trip-body">' +
         '<h3>' + esc(t.title) + '</h3>' +
         (meta ? '<div class="trip-meta">' + meta + '</div>' : '') +
         note +
-        (t.offers && t.offers.length ? '<span class="offer-pill">' + ICO.gift + esc(t.offers[0]) + '</span>' : '') +
+        (!isPast && t.offers && t.offers.length ? '<span class="offer-pill">' + ICO.gift + esc(t.offers[0]) + '</span>' : '') +
         '<div class="trip-price">' + price +
           '<a class="link" href="trip.html?trip=' + encodeURIComponent(t.id) + '">تفاصيل الرحلة ' + ICO.arrow + '</a>' +
         '</div>' +
@@ -192,6 +221,7 @@ function renderTripPage(trips) {
 
   document.title = t.title + ' | ترافيل ميكرز';
   var isPh = !!t.placeholder;
+  var isPast = isPastTrip(t);
   var bk = tripBooking(t);
   var bookText = 'أنا جاي من الموقع — عايز أحجز رحلة ' + (t.shortTitle || t.destination || t.title) + (t.date ? ' (' + t.date + ')' : '');
 
@@ -201,7 +231,7 @@ function renderTripPage(trips) {
   if (t.destination) facts += '<span class="fact">' + ICO.pin + esc(t.destination) + '</span>';
 
   var src = tripImg(t);
-  var hasImg = /^(data:|https?:)/.test(src || '');
+  var hasImg = imgSrc(src);
   var media = hasImg
     ? '<img src="' + src + '" alt="' + esc(t.title) + '" style="width:100%;height:100%;object-fit:cover">'
     : '<div class="ph" style="height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:rgba(255,255,255,.85);font-size:13.5px">' +
@@ -230,9 +260,11 @@ function renderTripPage(trips) {
         '<div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><a href="trips.html">الرحلات</a><span>/</span><span>' + esc(t.title) + '</span></div>' +
         '<div class="inner">' +
           '<div>' +
-            (isPh
-              ? '<span class="eyebrow"><span class="dot"></span> صفحة نموذج — في انتظار برنامج الرحلة</span>'
-              : '<span class="eyebrow"><span class="dot"></span> ' + esc(t.category || 'رحلة') + ' · ' + esc(t.duration || '') + '</span>') +
+            (isPast
+              ? '<span class="eyebrow"><span class="dot"></span> انتهت · ' + esc(t.category || 'رحلة') + '</span>'
+              : (isPh
+                ? '<span class="eyebrow"><span class="dot"></span> صفحة نموذج — في انتظار برنامج الرحلة</span>'
+                : '<span class="eyebrow"><span class="dot"></span> ' + esc(t.category || 'رحلة') + ' · ' + esc(t.duration || '') + '</span>')) +
             '<h1>' + esc(t.title) + '</h1>' +
             '<p class="sub">' + esc(t.summary || '') + '</p>' +
             '<div class="facts">' + facts + '</div>' +
@@ -268,12 +300,16 @@ function renderTripPage(trips) {
             '<div class="val">' + (isPh ? 'بيتحدد' : esc(t.price) + ' <small>جنيه</small>') + '</div>' +
             '<div class="note">' + esc(t.priceNote || (isPh ? 'السعر بيتكتب هنا أول ما البرنامج يجهز.' : '')) + '</div>' +
           '</div>' +
-          (t.offers && t.offers.length ? '<div class="offer-box">' + ICO.gift + '<span>' + esc(t.offers[0]) + '</span></div>' : '') +
-          (bk.scarcity ? '<div class="scarcity">' + ICO.fire + '<span>' + esc(bk.scarcity) + '</span></div>' : '') +
-          '<a class="btn btn-wa" href="' + waLink(bk.whatsapp, bookText) + '" target="_blank" rel="noopener">' + ICO.wa + 'احجز مكانك على واتساب</a>' +
-          '<a class="btn btn-outline" href="tel:' + esc(bk.phone) + '" dir="ltr">' + ICO.phone + esc(bk.phone) + '</a>' +
-          pay +
-          '<p class="tiny">الحجز والتأكيد على واتساب، ومفيش أي دفع على الموقع.</p>' +
+          (isPast
+            ? '<div class="scarcity">' + ICO.cal + '<span>الرحلة دي انتهت ومبقاش فيها حجز</span></div>' +
+              '<a class="btn btn-navy" href="trips.html">شوف الرحلات الجاية</a>' +
+              '<p class="tiny">لو عايز رحلة زي دي، شوف الرحلات المتاحة أو اطلب رحلة على المقاس من صفحة الرحلات.</p>'
+            : (t.offers && t.offers.length ? '<div class="offer-box">' + ICO.gift + '<span>' + esc(t.offers[0]) + '</span></div>' : '') +
+              (bk.scarcity ? '<div class="scarcity">' + ICO.fire + '<span>' + esc(bk.scarcity) + '</span></div>' : '') +
+              '<a class="btn btn-wa" href="' + waLink(bk.whatsapp, bookText) + '" target="_blank" rel="noopener">' + ICO.wa + 'احجز مكانك على واتساب</a>' +
+              '<a class="btn btn-outline" href="tel:' + esc(bk.phone) + '" dir="ltr">' + ICO.phone + esc(bk.phone) + '</a>' +
+              pay +
+              '<p class="tiny">الحجز والتأكيد على واتساب، ومفيش أي دفع على الموقع.</p>') +
         '</aside>' +
       '</div>' +
     '</section>';
@@ -309,13 +345,33 @@ function wireContactForm(trips) {
   });
 }
 
+/* ---------- الرحلة القادمة في الهيرو ---------- */
+function wireHeroLabel(trips) {
+  var lbl = document.querySelector('.hc-label');
+  if (!lbl) return;
+  var first = trips[0];
+  if (first && isPastTrip(first)) lbl.textContent = 'انتهت';
+}
+
+/* ---------- خانات فاضية في الفوتر ---------- */
+function hideFooterPlaceholders() {
+  var footer = document.querySelector('.site-footer');
+  if (!footer) return;
+  var els = footer.querySelectorAll('li, .footer-bottom > span');
+  for (var i = 0; i < els.length; i++) {
+    if (els[i].textContent.indexOf('بيتكتب هنا') !== -1) els[i].style.display = 'none';
+  }
+}
+
 /* ---------- التشغيل ---------- */
 document.addEventListener('DOMContentLoaded', function () {
   wireNav();
   wireYear();
   wireWhatsApp();
+  hideFooterPlaceholders();
   loadTrips().then(function (trips) {
     renderHomeTrips(trips);
+    wireHeroLabel(trips);
     renderTripsPage(trips);
     renderTripPage(trips);
     wireContactForm(trips);
