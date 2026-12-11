@@ -4,6 +4,7 @@
 
 var WA_NUMBER = '201017112953';          // رقم الحجز (الافتراضي)
 var WA_DEFAULT = 'أنا جاي من الموقع';
+var WA_DISPLAY = '0101 711 2953';          // الرقم اللي بيتكتب في الفوتر
 
 function waLink(number, text) {
   var n = number || WA_NUMBER;
@@ -56,6 +57,9 @@ function wireWhatsApp() {
   for (var i = 0; i < links.length; i++) {
     var a = links[i];
     a.setAttribute('href', waLink(a.getAttribute('data-wa-number'), a.getAttribute('data-wa-text')));
+    if (!a.getAttribute('data-wa-number') && a.closest('.footer-contact')) {
+      a.textContent = WA_DISPLAY;
+    }
     if (!a.getAttribute('target')) {
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener');
